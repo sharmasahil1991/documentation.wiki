@@ -92,9 +92,9 @@ Prerequisite: StockCertification should exist on carwale end before hitting this
 
 Request Type: GET
 
-Url format: https://www.carwale.com/api/stocks/{stockId}/certification/status  [GET]
+Url format: https://www.carwale.com/api/stocks/{stockId}/certification/   [GET]
 
-Url Sample: https://www.carwale.com/api/stocks/123/certification/status  [GET]
+Url Sample: https://www.carwale.com/api/stocks/123/certification/   [GET]
 
 Response Sample 
 ```json
