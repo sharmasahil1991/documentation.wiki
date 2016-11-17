@@ -13,7 +13,7 @@ transmission   |  jsonObject |  Determines the condition of stock transmission. 
 ac        |       jsonObject |  Determines the condition of stock ac. | [Required]
 exterior  |       jsonObject |  Determines the condition of stock exterior. | [Required]
 tyre       |      jsonObject |  Determines the condition of stock tyre. | [Required]
-score      |      int    | Score given to condition of stock and its parts. |[Required. Value >= 0 and Value <= maxScore value in this json]
+score      |      float/decimal    | Score given to condition of stock and its parts. |[Required. Value >= 0 and Value <= maxScore value in this json]
 conditionId |     int    |  Unique identifier of condition of stock that would be mapped to get Condition text i.e. Good, Fair, Excellent. Mapping to be given by consumer of API|[Required. Should be mapped value on Carwale side.]
 
 
