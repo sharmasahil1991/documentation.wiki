@@ -3,18 +3,12 @@
 Field Name   |   DataType |   Description  | Validations
 ----------   |   -------- |   -----------  | ------------
 stockId  |        int   |       Unique Id of the stock i.e.CarTrade stock id. |[Required. Greater than 0]
-pdfLink  |        string   |    Pdf link of the certification report. |[Required. Should end with pdf extension]
-maxScore  |       int    |      Maximum score that can be given to stock condition. |[Required. Greater than 0]
+pdfLink  |        string   |    Pdf link of the certification report. |[optional. Should end with pdf extension if sent.]
 isActive    |     bool   |      Define if certification is currently active or not.| [Required. Should be either true/false]
-overall      |    jsonObject |  Determines the overall condition of the stock. | [Required]
-engine      |     jsonObject  | Determines the condition of stock engine. | [Required]
-suspension  |     jsonObject |  Determines the condition of stock suspension. | [Required]
-transmission   |  jsonObject |  Determines the condition of stock transmission. | [Required]
-ac        |       jsonObject |  Determines the condition of stock ac. | [Required]
-exterior  |       jsonObject |  Determines the condition of stock exterior. | [Required]
-tyre       |      jsonObject |  Determines the condition of stock tyre. | [Required]
-score      |      float/decimal    | Score given to condition of stock and its parts. |[Required. Value >= 0 and Value <= maxScore value in this json]
-conditionId |     int    |  Unique identifier of condition of stock that would be mapped to get Condition text i.e. Good, Fair, Excellent. Mapping to be given by consumer of API|[Required. Should be mapped value on Carwale side.]
+summary      |    jsonObject Array |  Contains conditions of all parts of the car. | [Required]
+carItem      |    string |  Car item for which the condition is defined i.e. Engine, tyre etc. | [Required. Should not be empty.]
+score      |      float/decimal    | Score given to car item and its parts. |[Required. Value >= 0 and Value <= 5]
+condition |     string    |  Condition of stock i.e. Good, Fair, Excellent. |[Required. Should not be empty.]
 
 
 
@@ -31,37 +25,24 @@ Url Sample: https://www.carwale.com/api/stocks/123/certification/   [POST/PUT]
 Body Sample 
 ```json
 {
-  "pdfLink" : "www.cartrade.com/certification/carid=500.pdf",
-  "maxScore" : 10,
-  "isactive" : true,
-  "overall": {
-    "score": 1,
-    "conditionId": 1
-  },
-  "engine" : {
-    "score": 2,
-    "conditionId": 2
-  },
-  "suspension" : {
-    "score": 3,
-    "conditionId": 3
-  },
-  "transmission" : {
-    "score": 4,
-    "conditionId": 4
-  },
-  "ac" : {
-    "score": 5,
-    "conditionId": 5
-  },
-  "exterior" : {
-    "score": 6,
-    "conditionId": 7
-  },
-  "tyre" : {
-    "score": 8,
-    "conditionId": 9
-  }
+  "pdfLink" : "www.cartrade.com/certification/carid500.pdf",
+  "isActive" : true,
+  "summary": [{
+                "carItem" : "Engine",
+                "score": 5,
+                "condition": "Excellent"
+              },
+              {
+                "carItem" : "Suspension",
+                "score": 3.4,
+                "condition": "Good"
+              },
+              {
+                "carItem" : "Transmission",
+                "score": 0,
+                "condition": "Poor"
+              }
+            ]
 }
 ```
 
@@ -80,7 +61,7 @@ Url Sample: https://www.carwale.com/api/stocks/123/certification/status  [PUT]
 Body Sample 
 ```json
 {
-  "isactive" : false
+  "isActive" : false
 }
 ```
 
@@ -99,37 +80,19 @@ Url Sample: https://www.carwale.com/api/stocks/123/certification/   [GET]
 Response Sample 
 ```json
 {
-  "StockId": 1,
-  "PdfLink": "www.cartrade.com/certification/carid=500.pdf",
-  "MaxScore": 10,
-  "IsActive": true,
-  "Overall": {
-    "Score": 1,
-    "ConditionId": 1
-  },
-  "Engine": {
-    "Score": 1,
-    "ConditionId": 1
-  },
-  "Suspension": {
-    "Score": 1,
-    "ConditionId": 1
-  },
-  "Transmission": {
-    "Score": 1,
-    "ConditionId": 1
-  },
-  "Ac": {
-    "Score": 1,
-    "ConditionId": 1
-  },
-  "Exterior": {
-    "Score": 1,
-    "ConditionId": 1
-  },
-  "Tyre": {
-    "Score": 1,
-    "ConditionId": 1
-  }
+  "stockId": 1,
+  "pdfLink": "www.cartrade.com/certification/carid=500.pdf",
+  "isActive": true,
+  "summary": [{
+                "carItem" : "Engine",
+                "score": 5,
+                "condition": "Excellent"
+              },
+              {
+                "carItem" : "Suspension",
+                "score": 3.4,
+                "condition": "Good"
+              }
+            ]
 }
 ```
