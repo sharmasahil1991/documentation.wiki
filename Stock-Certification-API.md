@@ -2,13 +2,13 @@
 
 Field Name   |   DataType |   Description  | Validations
 ----------   |   -------- |   -----------  | ------------
-stockId  |        int   |       Unique Id of the stock i.e.CarTrade stock id. |Required. Greater than 0
-pdfLink  |        string   |    Pdf link of the certification report. |Optional. Should end with pdf extension if sent.
+stockId  |        int   |       Unique Id of the stock i.e.CarTrade stock id. |Required. Greater than 0. Stock should be available at carwale.
+pdfLink  |        string   |    Pdf link of the certification report. |Optional. Should end with pdf extension and lengh < 200 if sent.
 isActive    |     bool   |      Define if certification is currently active or not.| Required. Should be either true/false
-summary      |    jsonObject Array |  Contains conditions of all parts of the car. | Required
-carItem      |    string |  Car item for which the condition is defined i.e. Engine, tyre etc. | Required. Should not be empty.
-score      |      float/decimal    | Score given to car item and its parts. |Required. Value >= 0 and Value <= 5
-condition |     string    |  Condition of stock i.e. Good, Fair, Excellent. |Required. Should not be empty.
+summary      |    jsonObject Array |  Contains conditions of all parts of the car. | Required. Should not be empty.
+carItem      |    string |  Car item for which the condition is defined i.e. Engine, tyre etc. | Required. Should not be empty. Length < 50.
+score      |      float   | Score given to car item and its parts. |Required. Value >= 0 and Value <= 5
+condition |     string    |  Condition of stock i.e. Good, Fair, Excellent. |Required. Should not be empty. Length < 50.
 
 
 
@@ -18,9 +18,9 @@ POST request assumption: If certification already exists for a stock(active or i
 
 PUT request assumption: If certification do not exist for a stock, API will give validation error "Certification do not exist for this stock. Please use POST Api if create intended".    
 
-Url format: https://www.carwale.com/api/stocks/{stockId}/certification/   [POST/PUT]
+Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/   [POST/PUT]
 
-Url Sample: https://www.carwale.com/api/stocks/123/certification/   [POST/PUT]
+Url Sample: https://stg3.carwale.com/api/stocks/123/certification/   [POST/PUT]
 
 Body Sample 
 ```json
@@ -55,9 +55,9 @@ Prerequisite: StockCertification should exist on carwale end before hitting this
 
 Request Type: PUT
 
-Url format: https://www.carwale.com/api/stocks/{stockId}/certification/status  [PUT]
+Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/status  [PUT]
 
-Url Sample: https://www.carwale.com/api/stocks/123/certification/status  [PUT]
+Url Sample: https://stg3.carwale.com/api/stocks/123/certification/status  [PUT]
 
 Body Sample 
 ```json
@@ -74,9 +74,9 @@ Prerequisite: StockCertification should exist on carwale end before hitting this
 
 Request Type: GET
 
-Url format: https://www.carwale.com/api/stocks/{stockId}/certification/   [GET]
+Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/   [GET]
 
-Url Sample: https://www.carwale.com/api/stocks/123/certification/   [GET]
+Url Sample: https://stg3.carwale.com/api/stocks/123/certification/   [GET]
 
 Response Sample 
 ```json
