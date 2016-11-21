@@ -3,12 +3,13 @@
 Field Name   |   DataType |   Description  | Validations
 ----------   |   -------- |   -----------  | ------------
 stockId  |        int   |       Unique Id of the stock i.e.CarTrade stock id. |Required. Greater than 0. Stock should be available at carwale.
-pdfLink  |        string   |    Pdf link of the certification report. |Optional. Should end with pdf extension and lengh < 200 if sent.
+pdfLink  |        string   |    Pdf link of the certification report. |Optional. Should end with pdf extension. Length >= 5 and <= 200 if sent.
 isActive    |     bool   |      Define if certification is currently active or not.| Required. Should be either true/false
 summary      |    jsonObject Array |  Contains conditions of all parts of the car. | Required. Size >= 7. Refer the table below "Car Item Description" for all 7 types.
-carItemId      |    int|  Car item Id for which the condition is defined. Refer the table below "Car Item Description". | Required. Should be >= 1. 
+carItemId      |    int|  Car item Id for which the condition is defined. Refer the table below "Car Item Description". | Required. Should be >= 1 and incremented by 1 for every carItemId. 
 score      |      float   | Score given to car item and its parts. |Required. Value >= 0 and Value <= 5
-condition |     string    |  Condition of stock i.e. Good, Fair, Excellent. |Required. Should not be empty. Length < 50.
+condition |     string    |  Condition of stock i.e. Good, Fair, Excellent. |Required. Length >= 1 and Length <= 50.
+scoreColor| string| Hex Code of the Color that would be used to displayed numeric score text on CarWale side.|Required. Length >=2 and Length<=10. Should start with #.
 
 
 ### Car Item Description
@@ -24,9 +25,10 @@ Id   |   DisplayText
 
 
 ### Create/Edit StockCertification:
-POST request assumption: If certification already exists for a stock(active or inactive certification), API will give validation error "Certification already exists for this stock. Please use PUT Api if update intended".
+POST request assumption: If certification already exists for a stock(active or inactive certification), API will give validation error "Certification already exists for this stock. Please use PUT Api if update intended". If stock do not exist on Carwale, API will give validation error "Stock do not exist on carwale. Please PUSH the stock before adding certification"
 
-PUT request assumption: If certification do not exist for a stock, API will give validation error "Certification do not exist for this stock. Please use POST Api if create intended".    
+PUT request assumption: If certification do not exist for a stock, API will give validation error "Certification do not exist for this stock. Please use POST Api if create intended". If stock do not exist on Carwale, API will give validation error "Stock do not exist on carwale. Please PUSH the stock before adding certification"
+
 
 Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/   [POST/PUT]
 
@@ -41,17 +43,44 @@ Body Sample
     {
       "carItemId" : 1,
       "score": 5,
-      "condition": "Excellent"
+      "condition": "Excellent",
+      "scoreColor": "#05b249"
     },
     {
       "carItemId" : 2,
       "score": 3.4,
-      "condition": "Good"
+      "condition": "Good",
+      "scoreColor": "#05b249"
     },
     {
       "carItemId" : 3,
       "score": 0,
-      "condition": "Poor"
+      "condition": "Poor",
+      "scoreColor": "#05b249"
+    },
+    {
+      "carItemId" : 4,
+      "score": 0,
+      "condition": "Poor",
+      "scoreColor": "#05b249"
+    },
+    {
+      "carItemId" : 5,
+      "score": 0,
+      "condition": "Poor",
+      "scoreColor": "#05b249"
+    },
+    {
+      "carItemId" : 6,
+      "score": 0,
+      "condition": "Poor",
+      "scoreColor": "#05b249"
+    },
+    {
+      "carItemId" : 7,
+      "score": 0,
+      "condition": "Poor",
+      "scoreColor": "#05b249"
     }
   ]
 }
@@ -98,12 +127,14 @@ Response Sample
     {
       "carItemId" : 1,
       "score": 5,
-      "condition": "Excellent"
+      "condition": "Excellent",
+      "scoreColor": "#05b249"
     },
     {
       "carItemId" : 2,
       "score": 3.4,
-      "condition": "Good"
+      "condition": "Good",
+      "scoreColor": "#05b249"
     }
   ]
 }
