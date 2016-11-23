@@ -30,11 +30,11 @@ POST request assumption: If certification already exists for a stock(active or i
 PUT request assumption: If certification do not exist for a stock, API will give validation error "Certification do not exist for this stock. Please use POST Api if create intended". If stock do not exist on Carwale, API will give validation error "Stock do not exist on carwale. Please PUSH the stock before adding certification"
 
 
-Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/   [POST/PUT]
+Request Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/   [POST/PUT]
 
-Url Sample: https://stg3.carwale.com/api/stocks/123/certification/   [POST/PUT]
+Request Url Sample: https://stg3.carwale.com/api/stocks/123/certification/   [POST/PUT]
 
-Body Sample 
+Request Body Sample 
 ```json
 {
   "pdfLink" : "www.cartrade.com/certification/carid500.pdf",
@@ -86,6 +86,12 @@ Body Sample
 }
 ```
 
+## Response Sample:
+Http Response Code |   Response Body
+--------   |  ----------------------------------------------------------
+200    |    [Int value] Unique Id of Stock-Certification Mapping created on Carwale
+400 |     "Message": "The request is invalid.",  "ModelState": {   "stockCertification.Summary[0].Condition":    "'Condition' should not be empty."],"stockCertification.Summary[2].ScoreColor": ["'Score Color' should not be empty."],"stockCertification.Summary[3].CarItemId": ["'Car Item Id' should not be empty."],"stockCertification.Summary[4].Score": ["'Score' must not be empty."],"stockCertification.IsActive": ["'Is Active' must not be empty."],"stockCertification.Summary": ["'Summary' is not in the correct format. Should have all Car Items starting with CarItemId 1 till Max Car ItemId in sequence."]}
+500 | Internal Server Error.
 
 
 ### Edit Status of StockCertification (Activate or Deactivate)
@@ -94,18 +100,23 @@ Prerequisite: StockCertification should exist on carwale end before hitting this
 
 Request Type: PUT
 
-Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/status  [PUT]
+Request Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/status  [PUT]
 
-Url Sample: https://stg3.carwale.com/api/stocks/123/certification/status  [PUT]
+Request Url Sample: https://stg3.carwale.com/api/stocks/123/certification/status  [PUT]
 
-Body Sample 
+Request Body Sample 
 ```json
 {
   "isActive" : false
 }
 ```
 
-
+## Response Sample:
+Http Response Code |   Response Body
+--------   |  ----------------------------------------------------------
+200 | Empty
+400 | 
+500 | Internal Server Error.
 
 ### Get StockCertification
 
