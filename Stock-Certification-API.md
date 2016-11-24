@@ -15,7 +15,7 @@ scoreColor| string| Hex Code of the Color that would be used to display numeric 
 ### Car Item Description
 Id   |   DisplayText
 ---   |  ----------
-1    |    Overall
+1    |    Overall Condition
 2    | Engine
 3|Suspension
 4|Transmission
