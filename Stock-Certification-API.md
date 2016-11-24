@@ -30,9 +30,9 @@ POST request assumption: If certification already exists for a stock(active or i
 PUT request assumption: If certification do not exist for a stock, API will give validation error "Certification do not exist for this stock. Please use POST Api if create intended". If stock do not exist on Carwale, API will give validation error "Stock do not exist on carwale. Please PUSH the stock before adding certification"
 
 
-Request Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/   [POST/PUT]
+Request Url format: http://stg3.carwale.com/api/stocks/{stockId}/certification/   [POST/PUT]
 
-Request Url Sample: https://stg3.carwale.com/api/stocks/123/certification/   [POST/PUT]
+Request Url Sample: http://stg3.carwale.com/api/stocks/123/certification/   [POST/PUT]
 
 Request Body Sample 
 ```json
@@ -100,9 +100,9 @@ Prerequisite: StockCertification should exist on carwale end before hitting this
 
 Request Type: PUT
 
-Request Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/status  [PUT]
+Request Url format: http://stg3.carwale.com/api/stocks/{stockId}/certification/status  [PUT]
 
-Request Url Sample: https://stg3.carwale.com/api/stocks/123/certification/status  [PUT]
+Request Url Sample: http://stg3.carwale.com/api/stocks/123/certification/status  [PUT]
 
 Request Body Sample 
 ```json
@@ -124,9 +124,9 @@ Prerequisite: StockCertification should exist on carwale end before hitting this
 
 Request Type: GET
 
-Url format: https://stg3.carwale.com/api/stocks/{stockId}/certification/   [GET]
+Url format: http://stg3.carwale.com/api/stocks/{stockId}/certification/   [GET]
 
-Url Sample: https://stg3.carwale.com/api/stocks/123/certification/   [GET]
+Url Sample: http://stg3.carwale.com/api/stocks/123/certification/   [GET]
 
 Response Sample 
 ```json
