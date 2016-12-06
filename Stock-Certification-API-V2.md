@@ -13,26 +13,37 @@ condition |     string    |  Condition of stock i.e. Good, Fair, Excellent. |Req
 scoreColor| string| Hex Code of the Color that would be used to display numeric score text on CarWale side.|Required. Length = 3 or 6 (excluding #). Should start with #.
 subItems | jsonObject Array | Contains conditions of subitems of a part of car | Optional.
 name | string | Name of subItems ex: Silencer, hoses etc. | Required. Length > 0 and Length <= 50.
-legendId | int | Id of the legend to be displayed. | Required. value > 0 and value <= 7
+legendId | int | Id of the legend to be displayed. Refer Legend Table. | Required. value > 0 and value <= 7
 details | jsonObject Array | Contains details of a certification subItem. | Optional.
 text | string | text for the details of subItem. | Required. Length >=1 and Length <= 200.
 
 
 
 ### Car Item Description
-Id|DisplayText
---|----------
-1|Overall Condition
-2|Engine
-3|Suspension
-4|Transmission
-5|A/C
-6|Exterior
-7|Tyres
-8|Brakes
-9|Electrical
-10|Interior
-11|Accessories
+Id | DisplayText
+--- | ----------
+1 | Overall Condition
+2 | Engine
+3 | Suspension
+4 | Transmission
+5 | A/C
+6 | Exterior
+7 | Tyres
+8 | Brakes
+9 | Electrical
+10 | Interior
+11 | Accessories
+
+### Legend Table
+Id | DisplayText
+--- | ----------
+1 | Excellent / Working
+2 | Good
+3 | Average
+4 | Not Working / (Minor) Work Needed
+5 | Damaged / Major Work Needed
+6 | Available
+7 | Not Available
 
 
 ### Create/Edit StockCertification:
@@ -59,8 +70,15 @@ Request Body Sample
       "scoreColor": "#05b249"
       "subItems" : [
         {
-          "name" : 
-          "name" : 
+          "name" : "Silencer",
+          "condition" : "Perfect"
+          "legendId" : 1
+          "details" : [
+            {
+              "text" : "Exhaust is in perfect condition"
+              "legendId" : 7
+            }
+          ]
         }
       ]
     },
@@ -151,12 +169,26 @@ Response Sample
 {
   "pdfLink" : "www.cartrade.com/certification/carid500.pdf",
   "isActive" : true,
-  "summary": [
+  "carExteriorImageUrl" : "www.cartrade.com/carexterior/carid500.jpg"
+  "description": [
     {
       "carItemId" : 1,
       "score": 5,
       "condition": "Excellent",
       "scoreColor": "#05b249"
+      "subItems" : [
+        {
+          "name" : "Silencer",
+          "condition" : "Perfect"
+          "legendId" : 1
+          "details" : [
+            {
+              "text" : "Exhaust is in perfect condition"
+              "legendId" : 7
+            }
+          ]
+        }
+      ]
     },
     {
       "carItemId" : 2,
