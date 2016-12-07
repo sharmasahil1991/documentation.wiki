@@ -340,7 +340,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
             {
               "text" : "No structural damage",
               "legendId" : 6
-            },
+            }
           ]
         },
         {
