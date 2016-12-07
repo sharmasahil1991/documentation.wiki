@@ -9,9 +9,9 @@ carExteriorImageUrl | string | URL of Car Exterior Image. | Required. Should be 
 evaluationId | int | CTE EvaluationId displayed in T&C section | Required. value > 0.
 description     |    jsonObject Array |  Contains conditions of all parts of the car. | Required. Size >= 7. Refer the table below "Car Item Description" for all types. Should have all carItemId from 1 to MAX(carItemId) (No repetition allowed).
 carItemId      |    int|  Car item Id for which the condition is defined. Refer the table below "Car Item Description". | Required. Should be >= 1.
-score      |      float   | Score given to car item and its parts. |Required. Value >= 0 and Value <= 5
-scoreColor| string| Hex Code of the Color that would be used to display numeric score text on CarWale side.|Required. Length = 3 or 6 (excluding #). Should start with #.
-condition |     string    |  Condition of stock i.e. Good, Fair, Working, Proper etc. (It will be in % for Tyre subItems) |Required. Length >= 1 and Length <= 50.
+score      |      float   | Score given to car item and its parts. |Optional. Value >= 0 and Value <= 5
+scoreColor| string| Hex Code of the Color that would be used to display numeric score text on CarWale side.|Required if score is available. Length = 3 or 6 (excluding #). Should start with #.
+condition |     string    |  Condition of stock i.e. Good, Fair, Working, Proper etc. (It will be in % for Tyre subItems) |Optional. Length >= 1 and Length <= 50.
 subItems | jsonObject Array | Contains details of subitems of a part of car | Optional.
 name | string | Name of subItems. ex: Silencer, hoses etc. | Required. Length > 0 and Length <= 50.
 legendId | int | Id of the legend to be displayed. Refer "Legend Description" Table. | Required. value > 0 and value <= 7
@@ -715,9 +715,6 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
     },
     {
       "carItemId" : 11,
-      "score": 0,
-      "condition": "Good",
-      "scoreColor": "#05b249",
       "subItems" : [
         {
           "name" : "Seat Covers",
