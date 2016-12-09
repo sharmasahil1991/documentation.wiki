@@ -63,7 +63,7 @@ Request Url Sample: http://stg3.carwale.com/api/stocks/1234/certification/   [PO
 Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet/tavera/2520528.html#certification)
 ```json
 {
-  "pdfLink" : "www.cartradeexchange.com/certification/carid500.pdf",
+  "reportUrl" : "www.cartradeexchange.com/certification/carid500.pdf",
   "isActive" : true,
   "overallScore" : 4.1,
   "overallScoreColor" : "#05b249",
@@ -791,7 +791,7 @@ Url Sample: http://stg3.carwale.com/api/stocks/123/certification/   [GET]
 Response Sample 
 ```json
 {
-  "pdfLink" : "www.cartradeexchange.com/certification/carid500.pdf",
+  "reportUrl" : "www.cartradeexchange.com/certification/carid500.pdf",
   "isActive" : true,
   "overallScore" : 4.1,
   "overallScoreColor" : "#05b249",
