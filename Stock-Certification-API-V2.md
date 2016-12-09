@@ -37,15 +37,15 @@ Id | DisplayText
 11 | Accessories
 
 ### Legend Description
-Id | DisplayText
---- | ----------
-1 | Excellent / Working
-2 | Good
-3 | Average
-4 | Not Working / (Minor) Work Needed
-5 | Damaged / Major Work Needed
-6 | Available
-7 | Not Available
+Id | Text | Display Symbol
+--- | ---------- | --------
+1 | Excellent / Working | ![](https://cloud.githubusercontent.com/assets/19970971/21040041/3e9b06c6-be08-11e6-80f2-682e98ba79f3.png)
+2 | Good | ![](https://cloud.githubusercontent.com/assets/19970971/21040045/42bc4dd2-be08-11e6-8660-aafaba151592.png)
+3 | Average | ![](https://cloud.githubusercontent.com/assets/19970971/21040046/42bd031c-be08-11e6-94a5-6c746a21d8a4.png)
+4 | Not Working / (Minor) Work Needed | ![](https://cloud.githubusercontent.com/assets/19970971/21040047/430a4438-be08-11e6-8333-6ba5982d43b6.png)
+5 | Damaged / Major Work Needed | ![](https://cloud.githubusercontent.com/assets/19970971/21040050/43400f0a-be08-11e6-937c-89412652b08d.png)
+6 | Available | ![](https://cloud.githubusercontent.com/assets/19970971/21040048/431564bc-be08-11e6-9868-8a1bfc68e30e.png)
+7 | Not Available | ![](https://cloud.githubusercontent.com/assets/19970971/21040049/43183228-be08-11e6-86dd-706dd86639f3.png)
 
 
 ### Create/Edit StockCertification:
