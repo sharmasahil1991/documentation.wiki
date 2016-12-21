@@ -5,15 +5,15 @@ Field Name   |   DataType |   Description  | Validations
 stockId  |        int   |       Unique Id of the stock i.e.CarTrade stock id. |Required. Greater than 0. Stock should be available at carwale.
 reportUrl  |        string   |    Pdf link of the certification report. |Optional. Should end with pdf extension. Length >= 5 and <= 200 if sent.
 isActive    |     bool   |      Define if certification is currently active or not.| Required. Should be either true/false
-overAllscore      |      float   | Overall score of the car. | Required. Value >= 0 and Value <= 5
-overallScoreColor | string | Hex Code of the Color that would be used to display overall score of the car. | Required. Length = 3 or 6 (excluding #). Should start with #.
+overallscore      |      float   | Overall score of the car. | Required. Value >= 0 and Value <= 5
+overallScoreColorId | int | Id of the Color that would be used to display overall score of the car. Refer "Score Color Description" table for ids. | Required. 0 < value <= 3.
 overallCondition |     string    |  Overall Condition of stock i.e. Good, Fair, Excellent etc. | Required. Length >= 1 and Length <= 50.
 carExteriorImageUrl | string | URL of Car Exterior Image. | Required. Should be in jpg/png/gif/jpeg format.
 evaluationId | int | CTE EvaluationId displayed in T&C section | Required. value > 0.
 description     |    jsonObject Array |  Contains conditions of all parts of the car. | Required. Size >= 6. Refer the table below "Car Item Description" for all types. Should have all carItemId from 1 to MAX(carItemId) (No repetition allowed).
-carItemId      |    int|  Car item Id for which the condition is defined. Refer the table below "Car Item Description". | Required. Should be >= 1.
+carItemId      |    int|  Car item Id for which the condition is defined. Refer the table below "Car Item Description". | Required. Should be > 0.
 score      |      float   | Score given to car item and its parts. |Optional. Value >= 0 and Value <= 5
-scoreColor| string| Hex Code of the Color that would be used to display numeric score text on CarWale side.|Required if score is available. Length = 3 or 6 (excluding #). Should start with #.
+scoreColor| string| Id of the Color that would be used to display numeric score text on CarWale side. Refer "Score Color Description" table for ids. | Required if score is available. 0 < value <= 3.
 condition |     string    |  Condition of stock i.e. Good, Fair, Working, Proper etc. (It will be in % for Tyre subItems) |Optional for carItems. Required for SubItems. Length >= 1 and Length <= 50.
 subItems | jsonObject Array | Contains details of subitems of a part of car | Optional.
 name | string | Name of subItems. ex: Silencer, hoses etc. | Required. Length > 0 and Length <= 50.
@@ -37,6 +37,13 @@ Id | DisplayText
 8 | Electrical
 9 | Interior
 10 | Accessories
+
+### Score Color Description
+Id | Color | Hexcode
+--- | ------- | ------
+1 | Green | #12ba7e
+2 | Yellow | #fbb03b
+3 | Red | #d11900
 
 ### Legend Description
 Id | Text | Display Symbol
@@ -66,7 +73,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
   "reportUrl" : "www.cartradeexchange.com/certification/carid500.pdf",
   "isActive" : true,
   "overallScore" : 4.1,
-  "overallScoreColor" : "#05b249",
+  "overallScoreColorId" : 1,
   "overallCondition" : "Excellent",
   "carExteriorImageUrl" : "https://images.cartradeexchange.com/img/450x313/damageimages/def_8944_901829_1480236717460.jpg",
   "evaluationId" : 901829,
@@ -75,7 +82,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       "carItemId" : 1,
       "score": 3.8,
       "condition": "Good",
-      "scoreColor": "#05b249",
+      "scoreColorId": 2,
       "subItems" : [
         {
           "name" : "Silencer",
@@ -170,7 +177,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       "carItemId" : 2,
       "score": 4.1,
       "condition": "Excellent",
-      "scoreColor": "#05b249",
+      "scoreColorId": 1,
       "subItems" : [
         {
           "name" : "Suspension Noise While Driving - Front",
@@ -227,7 +234,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       "carItemId" : 3,
       "score": 4.4,
       "condition": "Excellent",
-      "scoreColor": "#05b249",
+      "scoreColorId": 1,
       "subItems" : [
         {
           "name" : "Gear Box",
@@ -268,7 +275,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       "carItemId" : 4,
       "score": 4.1,
       "condition": "Excellent",
-      "scoreColor": "#05b249",
+      "scoreColorId": 1,
       "subItems" : [
         {
           "name" : "Cooling",
@@ -317,7 +324,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       "carItemId" : 5,
       "score": 4.7,
       "condition": "Excellent",
-      "scoreColor": "#05b249",
+      "scoreColorId": 1,
       "subItems" : [
         {
           "name" : "Car Body",
@@ -427,7 +434,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       "carItemId" : 6,
       "score": 3.1,
       "condition": "Good",
-      "scoreColor": "#05b249",
+      "scoreColorId": 2,
       "subItems" : [
         {
           "name" : "Front Right Tyre",
@@ -460,7 +467,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       "carItemId" : 7,
       "score": 4.5,
       "condition": "Excellent",
-      "scoreColor": "#05b249",
+      "scoreColorId": 1,
       "subItems" : [
         {
           "name" : "Brake Pedal Operation",
@@ -494,7 +501,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       "carItemId" : 8,
       "score": 3.6,
       "condition": "Good",
-      "scoreColor": "#05b249",
+      "scoreColorId": 2,
       "subItems" : [
         {
           "name" : "Instrument Cluster - Warning Lights / Meters",
@@ -550,7 +557,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       "carItemId" : 9,
       "score": 4.7,
       "condition": "Excellent",
-      "scoreColor": "#05b249",
+      "scoreColorId": 1,
       "subItems" : [
         {
           "name" : "Power Windows - Front",
@@ -794,7 +801,7 @@ Response Sample
   "reportUrl" : "www.cartradeexchange.com/certification/carid500.pdf",
   "isActive" : true,
   "overallScore" : 4.1,
-  "overallScoreColor" : "#05b249",
+  "overallScoreColorId" : 1,
   "overallCondition" : "Excellent",
   "carExteriorImageUrl" : "https://images.cartradeexchange.com/img/450x313/damageimages/def_8944_901829_1480236717460.jpg",
   "evaluationId" : 901829,
@@ -803,7 +810,7 @@ Response Sample
       "carItemId" : 1,
       "score": 3.8,
       "condition": "Good",
-      "scoreColor": "#05b249",
+      "scoreColorId": 2,
       "subItems" : [
         {
           "name" : "Silencer",
