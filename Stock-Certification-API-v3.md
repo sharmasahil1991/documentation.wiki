@@ -29,13 +29,13 @@ Id | DisplayText
 --- | ----------
 1 | Engine
 2 | Suspension
-3 | Transmission
-4 | A/C
-5 | Exterior
-6 | Tyres
-7 | Brakes
-8 | Electrical
-9 | Interior
+3 | Brakes
+4 | Transmission
+5 | Electrical
+6 | A/C
+7 | Exterior
+8 | Interior
+9 | Tyres
 10 | Accessories
 
 ### Score Color Description
@@ -232,6 +232,40 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
     },
     {
       "carItemId" : 3,
+      "score": 4.5,
+      "condition": "Excellent",
+      "scoreColorId": 1,
+      "subItems" : [
+        {
+          "name" : "Brake Pedal Operation",
+          "condition" : "Perfect Condition",
+          "legendId" : 1,
+          "details" : [
+            {
+              "text" : "Pedal is fine",
+              "legendId" : 6
+            }
+          ]
+        },
+        {
+          "name" : "Brake Assembly",
+          "condition" : "Perfect Condition",
+          "legendId" : 1,
+          "details" : [
+            {
+              "text" : "Brake working fine",
+              "legendId" : 6
+            },
+            {
+              "text" : "Hand brake works fine",
+              "legendId" : 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "carItemId" : 4,
       "score": 4.4,
       "condition": "Excellent",
       "scoreColorId": 1,
@@ -272,7 +306,63 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       ]
     },
     {
-      "carItemId" : 4,
+      "carItemId" : 5,
+      "score": 3.6,
+      "condition": "Good",
+      "scoreColorId": 2,
+      "subItems" : [
+        {
+          "name" : "Instrument Cluster - Warning Lights / Meters",
+          "condition" : "Working",
+          "legendId" : 1,
+          "details" : [
+            {
+              "text" : "All warning lights functional",
+              "legendId" : 6
+            },
+            {
+              "text" : "All meters working",
+              "legendId" : 6
+            }
+          ]
+        },
+        {
+          "name" : "Battery Condition",
+          "condition" : "Good",
+          "legendId" : 2,
+          "details" : [
+            {
+              "text" : "No immediate repair / replacement required",
+              "legendId" : 6
+            }
+          ]
+        },
+        {
+          "name" : "Alternator And Starter Motor",
+          "condition" : "Good",
+          "legendId" : 2,
+          "details" : [
+            {
+              "text" : "No immediate repair / replacement required",
+              "legendId" : 6
+            }
+          ]
+        },
+        {
+          "name" : "Fuel Pump",
+          "condition" : "Good",
+          "legendId" : 2,
+          "details" : [
+            {
+              "text" : "No immediate repair / replacement required",
+              "legendId" : 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "carItemId" : 6,
       "score": 4.1,
       "condition": "Excellent",
       "scoreColorId": 1,
@@ -321,7 +411,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       ]
     },
     {
-      "carItemId" : 5,
+      "carItemId" : 7,
       "score": 4.7,
       "condition": "Excellent",
       "scoreColorId": 1,
@@ -431,130 +521,7 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
       ]
     },
     {
-      "carItemId" : 6,
-      "score": 3.1,
-      "condition": "Good",
-      "scoreColorId": 2,
-      "subItems" : [
-        {
-          "name" : "Front Right Tyre",
-          "condition" : "75%",
-          "legendId" : 2
-        },
-        {
-          "name" : "Front Left Tyre",
-          "condition" : "75%",
-          "legendId" : 2
-        },
-        {
-          "name" : "Rear Right Tyre",
-          "condition" : "50%",
-          "legendId" : 3
-        },
-        {
-          "name" : "Rear Left Tyre",
-          "condition" : "70%",
-          "legendId" : 2
-        },
-        {
-          "name" : "Stepney Tyre",
-          "condition" : "40%",
-          "legendId" : 4
-        }
-      ]
-    },
-    {
-      "carItemId" : 7,
-      "score": 4.5,
-      "condition": "Excellent",
-      "scoreColorId": 1,
-      "subItems" : [
-        {
-          "name" : "Brake Pedal Operation",
-          "condition" : "Perfect Condition",
-          "legendId" : 1,
-          "details" : [
-            {
-              "text" : "Pedal is fine",
-              "legendId" : 6
-            }
-          ]
-        },
-        {
-          "name" : "Brake Assembly",
-          "condition" : "Perfect Condition",
-          "legendId" : 1,
-          "details" : [
-            {
-              "text" : "Brake working fine",
-              "legendId" : 6
-            },
-            {
-              "text" : "Hand brake works fine",
-              "legendId" : 6
-            }
-          ]
-        }
-      ]
-    },
-    {
       "carItemId" : 8,
-      "score": 3.6,
-      "condition": "Good",
-      "scoreColorId": 2,
-      "subItems" : [
-        {
-          "name" : "Instrument Cluster - Warning Lights / Meters",
-          "condition" : "Working",
-          "legendId" : 1,
-          "details" : [
-            {
-              "text" : "All warning lights functional",
-              "legendId" : 6
-            },
-            {
-              "text" : "All meters working",
-              "legendId" : 6
-            }
-          ]
-        },
-        {
-          "name" : "Battery Condition",
-          "condition" : "Good",
-          "legendId" : 2,
-          "details" : [
-            {
-              "text" : "No immediate repair / replacement required",
-              "legendId" : 6
-            }
-          ]
-        },
-        {
-          "name" : "Alternator And Starter Motor",
-          "condition" : "Good",
-          "legendId" : 2,
-          "details" : [
-            {
-              "text" : "No immediate repair / replacement required",
-              "legendId" : 6
-            }
-          ]
-        },
-        {
-          "name" : "Fuel Pump",
-          "condition" : "Good",
-          "legendId" : 2,
-          "details" : [
-            {
-              "text" : "No immediate repair / replacement required",
-              "legendId" : 6
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "carItemId" : 9,
       "score": 4.7,
       "condition": "Excellent",
       "scoreColorId": 1,
@@ -716,6 +683,39 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
               "legendId" : 6
             }
           ]
+        }
+      ]
+    },
+    {
+      "carItemId" : 9,
+      "score": 3.1,
+      "condition": "Good",
+      "scoreColorId": 2,
+      "subItems" : [
+        {
+          "name" : "Front Right Tyre",
+          "condition" : "75%",
+          "legendId" : 2
+        },
+        {
+          "name" : "Front Left Tyre",
+          "condition" : "75%",
+          "legendId" : 2
+        },
+        {
+          "name" : "Rear Right Tyre",
+          "condition" : "50%",
+          "legendId" : 3
+        },
+        {
+          "name" : "Rear Left Tyre",
+          "condition" : "70%",
+          "legendId" : 2
+        },
+        {
+          "name" : "Stepney Tyre",
+          "condition" : "40%",
+          "legendId" : 4
         }
       ]
     },
