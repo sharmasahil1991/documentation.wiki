@@ -10,7 +10,7 @@ overallScoreColorId | int | Id of the Color that would be used to display overal
 overallCondition |     string    |  Overall Condition of stock i.e. Good, Fair, Excellent etc. | Required. Length >= 1 and Length <= 50.
 carExteriorImageUrl | string | URL of Car Exterior Image. | Required. Should be in jpg/png/gif/jpeg format.
 evaluationId | int | CTE EvaluationId displayed in T&C section | Required. value > 0.
-description     |    jsonObject Array |  Contains conditions of all parts of the car. | Required. Size >= 6. Refer the table below "Car Item Description" for all types. Should have all carItemId from 1 to MAX(carItemId) (No repetition allowed).
+description     |    jsonObject Array |  Contains conditions of all parts of the car. | Should not contain duplicate carItemIds.
 carItemId      |    int|  Car item Id for which the condition is defined. Refer the table below "Car Item Description". | Required. Should be > 0.
 score      |      float   | Score given to car item and its parts. |Optional. Value >= 0 and Value <= 5
 scoreColorId | int | Id of the Color that would be used to display numeric score text on CarWale side. Refer "Score Color Description" table for ids. | Required if score is available. 0 < value <= 3.
