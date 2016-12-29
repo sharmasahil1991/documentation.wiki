@@ -767,9 +767,9 @@ Prerequisite: StockCertification should exist on carwale end before hitting this
 
 Request Type: PUT
 
-Request Url format: http://stg3.carwale.com/api/stocks/{stockId}/certification/status  [PUT]
+Request Url format: http://stg3.carwale.com/api/stocks/{stockId}/certification/status/  [PUT]
 
-Request Url Sample: http://stg3.carwale.com/api/stocks/123/certification/status  [PUT]
+Request Url Sample: http://stg3.carwale.com/api/stocks/123/certification/status/  [PUT]
 
 Request Body Sample 
 ```json
