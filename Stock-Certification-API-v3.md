@@ -9,7 +9,6 @@ overallscore      |      float   | Overall score of the car. | Required. Value >
 overallScoreColorId | int | Id of the Color that would be used to display overall score of the car. Refer "Score Color Description" table for ids. | Required. 0 < value <= 3.
 overallCondition |     string    |  Overall Condition of stock i.e. Good, Fair, Excellent etc. | Required. Length >= 1 and Length <= 50.
 carExteriorImageUrl | string | URL of Car Exterior Image. | Required. Should be in jpg/png/gif/jpeg format.
-evaluationId | int | CTE EvaluationId displayed in T&C section | Required. value > 0.
 description     |    jsonObject Array |  Contains conditions of all parts of the car. | Should not contain duplicate carItemIds.
 carItemId      |    int|  Car item Id for which the condition is defined. Refer the table below "Car Item Description". | Required. Should be > 0.
 score      |      float   | Score given to car item and its parts. |Optional. Value >= 0 and Value <= 5
@@ -76,7 +75,6 @@ Request Body Sample (Ref: https://www.cartrade.com/buy-used-cars/thane/chevrolet
   "overallScoreColorId" : 1,
   "overallCondition" : "Excellent",
   "carExteriorImageUrl" : "https://images.cartradeexchange.com/img/450x313/damageimages/def_8944_901829_1480236717460.jpg",
-  "evaluationId" : 901829,
   "description": [
     {
       "carItemId" : 1,
@@ -804,7 +802,6 @@ Response Sample
   "overallScoreColorId" : 1,
   "overallCondition" : "Excellent",
   "carExteriorImageUrl" : "https://images.cartradeexchange.com/img/450x313/damageimages/def_8944_901829_1480236717460.jpg",
-  "evaluationId" : 901829,
   "description": [
     {
       "carItemId" : 1,
