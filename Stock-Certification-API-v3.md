@@ -789,9 +789,9 @@ Prerequisite: StockCertification should exist on carwale end before hitting this
 
 Request Type: GET
 
-Url format: http://stg3.carwale.com/api/stocks/{stockId}/certification/   [GET]
+Url format: http://stg3.carwale.com/api/stocks/certification/{stockId}/   [GET]
 
-Url Sample: http://stg3.carwale.com/api/stocks/123/certification/   [GET]
+Url Sample: http://stg3.carwale.com/api/stocks/certification/123/   [GET]
 
 Response Sample 
 ```json
