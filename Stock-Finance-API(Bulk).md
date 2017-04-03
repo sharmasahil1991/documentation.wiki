@@ -5,7 +5,7 @@ Send content type as text/JSON in the body of HTTP request. The format of JSON g
 Field Name | DataType | Description | Validations
 ---------- | -------- | ----------- | --------------
 profileId| string | CW Profile ID e.g. S123456/D123456 | mandatory, First Letter should be "D" or "S" and rest digits
-emiAmount | decimal | Amount for emi. | optional, allows at most 2 digit after decimal point if sent
+emiAmount | decimal | Amount for emi. | optional, allows at most 2 digit after decimal point if sent, Value should be >= 0
 isEligible| bool| Eligibility of emi | mandatory
 
 *_Maximum 1000 stocks can be updated in single request._
