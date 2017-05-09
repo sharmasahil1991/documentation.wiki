@@ -1,11 +1,15 @@
-Method: `PUT /api/selllead/c2b/{carwale_sell_id}/ack`
+Request Url format: https://staging.carwale.com:9003/api/selllead/c2b/{carwale_sell_id}/ack
 
-Content type:  application/json
+Send content type as application/json in the body of HTTP request. 
 
-The data(c2b_id) needs to be sent as string 
+DataType | Description |
+---------- | -------- |
+string |  c2b_selllead_id
 
-eg: `PUT /api/selllead/c2b/1231/ack`
-
-   Method body=>  "97856"
-
-Response: `true/false`
+### Responses
+Http Response Code | Reasons
+--------- |----------
+200 | OK
+401 | Unauthorized
+400 | Bad Request (Validation Errors)
+500 | Internal Server Error
