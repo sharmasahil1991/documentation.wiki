@@ -1,4 +1,4 @@
-Request Url format: http://staging.carwale.com/api/customer/finance/ [PUT]
+Request Url format: http://staging.carwale.com/api/customers/finance/ [PUT]
 
 This would be secured API with same security mechanism as of Stocks API. Send content type as text/JSON in the body of HTTP request. The format of JSON going to be as listed below.
 
