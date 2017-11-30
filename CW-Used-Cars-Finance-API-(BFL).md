@@ -6,8 +6,8 @@ Field Name | DataType | Description | Validations
 ---------- | -------- | ----------- | --------------
 mobile | string | mobile number of user with approved loan | mandatory, 10 digits, starts from 6/7/8/9.
 isLoanAvailable | bool | This flag tells if the loan is available OR not. | mandatory, 0 or 1 should be sent.
-loanAmount | decimal | Loan amount approved on mobile number. | mandatory, allows at most 2 digits after decimal point if sent
-loanExpiry| datetime| The date-time at which approved loan offer gets expired | mandatory
+loanAmount | decimal | Loan amount approved on mobile number. | mandatory if isLoanAvailable, allows at most 2 digits after decimal point if sent
+loanExpiry| datetime| mandatory if isLoanAvailable, The date-time at which approved loan offer gets expired | mandatory
 
 Example of content when loan offer is available:
 ```json
