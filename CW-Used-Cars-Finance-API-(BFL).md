@@ -1,4 +1,4 @@
-Request Url format: http://staging.carwale.com/api/customers/finance/ [PUT]
+Request Url format: http://staging.carwale.com/api/customers/{mobile}/finance/ [PUT]
 
 This would be secured API with same security mechanism as of Stocks API. Send content type as text/JSON in the body of HTTP request. The format of JSON going to be as listed below.
 
@@ -10,9 +10,9 @@ loanAmount | decimal | Loan amount approved on mobile number. | mandatory if isL
 loanExpiry| datetime| mandatory if isLoanAvailable, The date-time at which approved loan offer gets expired | mandatory
 
 Example of content when loan offer is available:
+URI: http://staging.carwale.com/api/customers/9971609993/finance/
 ```json
   {
-    "mobile":"9971609993",
     "isLoanAvailable": 1
     "loanAmount":15000,
     "loanExpiry": "2016-07-26 17:10:11.853"
@@ -20,9 +20,9 @@ Example of content when loan offer is available:
 ```
 
 Example of content when loan offer is NOT available:
+URI: http://staging.carwale.com/api/customers/9971609993/finance/
 ```json
   {
-    "mobile":"9971609993",
     "isLoanAvailable": 0
   }
 ```
