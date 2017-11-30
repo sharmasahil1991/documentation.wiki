@@ -1,4 +1,4 @@
-Request Url format: http://staging.carwale.com/api/customers/verification/ [PUT]
+Request Url format: http://staging.carwale.com/api/customers/{mobile}/verification/ [PUT]
 
 This would be secured API with same security mechanism as of Stocks API. Send content type as text/JSON in the body of HTTP request. The format of JSON going to be as listed below.
 
@@ -10,9 +10,9 @@ sourceId | string| If Mobile- useragent, If Desktop- useragent, If Android- devi
 verificationDateTime| datetime| The date-time at which user last verified in CT | mandatory
 
 Example of content
+URI: http://staging.carwale.com/api/customers/9971609993/verification/
 ```json
   {
-    "mobile":"9971609993",
     "source":1,
     "sourceId": "fadf3434",
     "verificationDateTime": "2016-07-26 17:10:11.853",
