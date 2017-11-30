@@ -5,7 +5,7 @@ This would be secured API with same security mechanism as of Stocks API. Send co
 Field Name | DataType | Description | Validations
 ---------- | -------- | ----------- | --------------
 mobile | string | mobile number of user with approved loan | mandatory, 10 digits, starts from 6/7/8/9.
-loanAvailable | bool | This flag tells if the loan is available OR not. | mandatory, 0 or 1 should be sent.
+isLoanAvailable | bool | This flag tells if the loan is available OR not. | mandatory, 0 or 1 should be sent.
 loanAmount | decimal | Loan amount approved on mobile number. | mandatory, allows at most 2 digits after decimal point if sent
 loanExpiry| datetime| The date-time at which approved loan offer gets expired | mandatory
 
@@ -13,7 +13,7 @@ Example of content when loan offer is available:
 ```json
   {
     "mobile":"9971609993",
-    "loanAvailable": 1
+    "isLoanAvailable": 1
     "loanAmount":15000,
     "loanExpiry": "2016-07-26 17:10:11.853"
   }
@@ -23,7 +23,7 @@ Example of content when loan offer is NOT available:
 ```json
   {
     "mobile":"9971609993",
-    "loanAvailable": 0
+    "isLoanAvailable": 0
   }
 ```
 
