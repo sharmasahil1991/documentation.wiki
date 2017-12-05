@@ -6,7 +6,7 @@ Field Name | DataType | Description | Validations
 ---------- | -------- | ----------- | --------------
 mobile | string | mobile number of user that has already verified on CT | mandatory, 10 digits, starts from 6/7/8/9.
 source | int| 1-CT Mobile, 2- CT Desktop, 3- CT Android, 4- CT Ios | mandatory, value b/w 1 to 4.
-sourceId | string| If Mobile- useragent, If Desktop- useragent, If Android- device id, If Ios- device id | mandatory
+sourceId | string| If Mobile- useragent, If Desktop- useragent, If Android- device id, If Ios- device id
 verificationDateTime| datetime| The date-time at which user last verified in CT | mandatory
 
 Example of content
