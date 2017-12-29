@@ -2,7 +2,7 @@
 
 Method: PUT
 
-Url: api/dealers/{dealerID}/rating/
+Url: api/usedcardealers/{dealerID}/rating/
 
 Send content type as text/JSON in the body of HTTP request.
 
@@ -34,7 +34,7 @@ ResponseCode   |   Response
 
 Method: DELETE
 
-Url: api/dealers/{dealerID}/rating/
+Url: api/usedcardealers/{dealerID}/rating/
 
 Send content type as text/JSON in the body of HTTP request.
 
