@@ -4,7 +4,7 @@ Method: PUT
 
 Url: api/usedcardealers/{dealerID}/rating/
 
-Authorization: Yes (HMAC)
+Authorization: Yes (HMAC, Same as Stock/StockImages API authorization)
 
 Send content type as text/JSON in the body of HTTP request.
 
@@ -38,7 +38,7 @@ Method: DELETE
 
 Url: api/usedcardealers/{dealerID}/rating/
 
-Authorization: Yes (HMAC)
+Authorization: Yes (HMAC, Same as Stock/StockImages API authorization)
 
 Send content type as text/JSON in the body of HTTP request.
 
