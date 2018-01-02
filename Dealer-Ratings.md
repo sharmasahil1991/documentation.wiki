@@ -4,6 +4,8 @@ Method: PUT
 
 Url: api/usedcardealers/{dealerID}/rating/
 
+Authorization: Yes (HMAC)
+
 Send content type as text/JSON in the body of HTTP request.
 
 API field description
@@ -35,6 +37,8 @@ ResponseCode   |   Response
 Method: DELETE
 
 Url: api/usedcardealers/{dealerID}/rating/
+
+Authorization: Yes (HMAC)
 
 Send content type as text/JSON in the body of HTTP request.
 
