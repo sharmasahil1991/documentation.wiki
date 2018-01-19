@@ -2,7 +2,7 @@
 
 Method: PUT
 
-Url: api/usedcardealers/{dealerID}/rating/ 
+Url: api/useddealers/{dealerID}/rating/ 
 
 Authorization: Yes (HMAC, Same as Stock/StockImages API authorization)
 
@@ -36,7 +36,7 @@ ResponseCode   |   Response
 
 Method: DELETE
 
-Url: api/usedcardealers/{dealerID}/rating/ 
+Url: api/useddealers/{dealerID}/rating/ 
 
 Authorization: Yes (HMAC, Same as Stock/StockImages API authorization)
 
